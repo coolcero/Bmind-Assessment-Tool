@@ -1,0 +1,37 @@
+{
+  "name": "SaaS Multi-Tenant",
+  "id": "saas_multi_tenant",
+  "description": "Architecture for multi-tenant SaaS platforms with high user concurrency, tenant isolation, and elastic scaling.",
+  "services": [
+    { "name": "OCI WAF", "role": "Web Application Firewall — blocks OWASP threats before reaching the app layer", "sku": "WAF-STANDARD" },
+    { "name": "OCI Load Balancer", "role": "Distributes traffic across app instances. Flexible shape: 100 Mbps–8 Gbps", "sku": "LB-FLEXIBLE-100MBPS" },
+    { "name": "OKE Kubernetes", "role": "Manages containerized microservices per tenant namespace", "sku": "OKE-WORKER-E4-2OCPU-16GB" },
+    { "name": "OCI Autonomous DB (ATP)", "role": "Fully managed database with per-tenant schema isolation", "sku": "ATP-ECPU-4" },
+    { "name": "OCI Object Storage", "role": "Tenant file uploads, exports, and backups. Standard + Archive tiers", "sku": "OBJECT-STORAGE-STD" },
+    { "name": "OCI Redis Cache", "role": "Session caching and rate limiting per tenant", "sku": "OCI-CACHE-15GB" }
+  ],
+  "scaling": "horizontal",
+  "scaling_policy": {
+    "scale_out_trigger": "CPU > 70% OR memory > 80%",
+    "scale_in_trigger": "CPU < 30% for 5min",
+    "min_replicas": 2,
+    "max_replicas": 20
+  },
+  "use_cases": [
+    "multi-tenant SaaS platforms",
+    "large user concurrency",
+    "white-label B2B applications",
+    "subscription-based services"
+  ],
+  "advantages": [
+    "Elastic horizontal scaling per tenant load",
+    "Tenant namespace isolation in OKE",
+    "Auto-patching with Autonomous DB",
+    "Cost efficiency via reserved OKE nodes"
+  ],
+  "estimated_cost_usd": {
+    "small": 380,
+    "medium": 850,
+    "large": 2100
+  }
+}

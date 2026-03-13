@@ -1,0 +1,46 @@
+{
+  "name": "Cost-Optimized Architecture",
+  "id": "cost_optimized_architecture",
+  "description": "Architecture designed for maximum cost efficiency using Ampere A1 ARM instances, spot/preemptible capacity, and storage tiering.",
+  "services": [
+    { "name": "OCI Compute (VM.Standard.A1.Flex)", "role": "Ampere ARM64 processor — 70% cheaper than x86 E4 for equivalent workloads", "sku": "VM-A1-FLEX-4OCPU-24GB" },
+    { "name": "OCI Load Balancer", "role": "Minimum shape 10 Mbps for cost savings. Upgrade to 100 Mbps if needed", "sku": "LB-FLEXIBLE-10MBPS" },
+    { "name": "OCI Autonomous DB (APEX)", "role": "Serverless option — pay-per-use compute, no idle cost", "sku": "ATP-SERVERLESS" },
+    { "name": "OCI Object Storage (Archive)", "role": "Cold data at $0.0026/GB/month vs $0.0255/GB standard. Use lifecycle policies", "sku": "OBJECT-STORAGE-ARCHIVE" },
+    { "name": "OCI Block Volume (Lower Cost)", "role": "Lower performance tier for dev/test environments", "sku": "BLOCK-VOL-LOWER-COST-200GB" },
+    { "name": "OCI Reserved Capacity (1yr)", "role": "1-year commitment grants 33% discount over pay-as-you-go rates", "sku": "RESERVED-1YR" }
+  ],
+  "scaling": "scheduled",
+  "cost_levers": [
+    "Use Ampere A1 instances: 70% cheaper than E4.Flex shapes",
+    "Reserved capacity (1-year): 33% discount vs on-demand",
+    "Archive storage for data >90 days old: 90% cheaper than Standard",
+    "Autonomous DB serverless: zero cost when idle",
+    "Autoscale to zero dev/test environments nights and weekends",
+    "OCI Always Free tier for small workloads (2x A1, 1x ATP, 20GB storage)"
+  ],
+  "scaling_policy": {
+    "scale_out_trigger": "CPU > 75% for 3min",
+    "scale_in_trigger": "CPU < 20% for 10min",
+    "scheduled_off": "weeknights 10pm–6am, weekends",
+    "min_replicas": 1,
+    "max_replicas": 6
+  },
+  "use_cases": [
+    "cost reduction initiative",
+    "startup or SMB with limited budget",
+    "development and test environments",
+    "workloads with predictable off-peak periods"
+  ],
+  "advantages": [
+    "Up to 70% compute cost reduction with ARM A1",
+    "Storage lifecycle policies cut blob costs by 90%",
+    "Serverless DB — zero idle costs",
+    "1-year reserved capacity for baseline workloads"
+  ],
+  "estimated_cost_usd": {
+    "small": 85,
+    "medium": 320,
+    "large": 900
+  }
+}

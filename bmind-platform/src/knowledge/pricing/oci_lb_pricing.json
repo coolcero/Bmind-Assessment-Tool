@@ -1,0 +1,24 @@
+{
+  "provider": "OCI",
+  "service": "Load Balancer",
+  "updated": "2025-Q1",
+  "currency": "USD",
+  "note": "One 10 Mbps LB always free in OCI Free Tier.",
+  "shapes": [
+    { "name": "Flexible 10 Mbps", "monthly": 6.64, "description": "Entry-level for dev/staging environments" },
+    { "name": "Flexible 100 Mbps", "monthly": 38.40, "description": "Small production workloads" },
+    { "name": "Flexible 400 Mbps", "monthly": 153.60, "description": "Medium traffic (up to 5k req/sec)" },
+    { "name": "Flexible 8000 Mbps", "monthly": 3076.00, "description": "High-throughput enterprise" }
+  ],
+  "additional_costs": {
+    "data_processed": "$0 (data processing included in bandwidth shape price)",
+    "ssl_certificates": "$0 (included)",
+    "health_checks": "$0 (included)"
+  },
+  "comparison": {
+    "AWS_ALB": "$16.20/month base + $0.008/LCU — typically $30-80/month",
+    "Azure_AppGW": "$178-320/month for V2",
+    "GCP_HTTPS_LB": "$18/month base + $0.008/GB processed"
+  },
+  "recommendation": "For most production workloads, Flexible 100 Mbps at $38.40/month provides excellent value vs AWS ALB at $50-80/month."
+}

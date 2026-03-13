@@ -1,0 +1,38 @@
+{
+  "name": "Microservices Platform",
+  "id": "microservices",
+  "description": "Cloud-native microservices architecture using container orchestration, event streaming, and API gateway.",
+  "services": [
+    { "name": "OCI API Gateway", "role": "Single entry point for all microservice APIs. Rate limiting, auth, routing", "sku": "API-GW-1M-CALLS" },
+    { "name": "OCI Load Balancer", "role": "Internal service mesh traffic balancing between microservices", "sku": "LB-FLEXIBLE-100MBPS" },
+    { "name": "OKE Kubernetes", "role": "Orchestrates all microservice containers with rolling deployments", "sku": "OKE-WORKER-E4-4OCPU-32GB" },
+    { "name": "OCI Streaming (Kafka)", "role": "Event bus for async communication between services", "sku": "OCI-STREAMING-5GB" },
+    { "name": "OCI Autonomous DB (ATP)", "role": "Per-service databases or shared with schema-per-service isolation", "sku": "ATP-ECPU-4" },
+    { "name": "OCI Registry (OCIR)", "role": "Private container registry for service images", "sku": "OCIR-STORAGE-10GB" },
+    { "name": "OCI Vault", "role": "Secrets management for service credentials and API keys", "sku": "VAULT-KEY-100" }
+  ],
+  "scaling": "horizontal",
+  "scaling_policy": {
+    "scale_out_trigger": "CPU > 65% OR queue depth > 1000 messages",
+    "scale_in_trigger": "CPU < 25% for 10min",
+    "min_replicas": 2,
+    "max_replicas": 50
+  },
+  "use_cases": [
+    "domain-driven microservices",
+    "event-driven architectures",
+    "high-throughput API platforms",
+    "independent service deployments"
+  ],
+  "advantages": [
+    "Independent deployment per service",
+    "Fault isolation — one service failure doesn't cascade",
+    "Language-agnostic containers",
+    "Event streaming decouples producer/consumer"
+  ],
+  "estimated_cost_usd": {
+    "small": 450,
+    "medium": 1100,
+    "large": 2800
+  }
+}

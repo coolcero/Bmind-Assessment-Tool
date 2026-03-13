@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+/* =============================================================================
+   BMIND DESIGN SYSTEM — Dark Corporate Hacker Theme
+   Paleta: Carbón/Negro + Verde Neón + Morado
+   ============================================================================= */
+
+@theme {
+  /* --- Colores corporativos --- */
+  --color-bmind-bg-deep: #0a0a0f;
+  --color-bmind-bg: #111118;
+  --color-bmind-bg-light: #1a1a25;
+  --color-bmind-bg-card: #16161f;
+  --color-bmind-border: #2a2a3a;
+  --color-bmind-border-light: #3a3a4a;
+
+  --color-bmind-neon: #39ff14;
+  --color-bmind-neon-dim: #2bcc10;
+  --color-bmind-purple: #a855f7;
+  --color-bmind-purple-dim: #7c3aed;
+  --color-bmind-red: #ff4b4b;
+  --color-bmind-red-dim: #dc2626;
+  --color-bmind-amber: #f59e0b;
+  --color-bmind-cyan: #22d3ee;
+
+  --color-bmind-text: #e4e4e7;
+  --color-bmind-text-dim: #a1a1aa;
+  --color-bmind-text-muted: #71717a;
+
+  /* --- Tipografía --- */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* --- Sombras con glow --- */
+  --shadow-neon: 0 0 20px rgba(57, 255, 20, 0.15), 0 0 60px rgba(57, 255, 20, 0.05);
+  --shadow-purple: 0 0 20px rgba(168, 85, 247, 0.15), 0 0 60px rgba(168, 85, 247, 0.05);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+
+  /* --- Animaciones --- */
+  --animate-pulse-neon: pulse-neon 3s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.5s ease-out forwards;
+  --animate-slide-up: slide-up 0.4s ease-out forwards;
+}
+
+/* =============================================================================
+   LIGHT MODE — Override all bmind colors for a clean corporate light theme
+   Applied when <html class="light">
+   ============================================================================= */
+:root.light {
+  --color-bmind-bg-deep: #f0f2f5;
+  --color-bmind-bg: #f7f8fa;
+  --color-bmind-bg-light: #ffffff;
+  --color-bmind-bg-card: #ffffff;
+  --color-bmind-border: #d1d5db;
+  --color-bmind-border-light: #e5e7eb;
+
+  --color-bmind-neon: #16a34a;
+  --color-bmind-neon-dim: #15803d;
+  --color-bmind-purple: #7c3aed;
+  --color-bmind-purple-dim: #6d28d9;
+  --color-bmind-red: #dc2626;
+  --color-bmind-red-dim: #b91c1c;
+  --color-bmind-amber: #d97706;
+  --color-bmind-cyan: #0891b2;
+
+  --color-bmind-text: #1f2937;
+  --color-bmind-text-dim: #4b5563;
+  --color-bmind-text-muted: #9ca3af;
+
+  --shadow-neon: 0 0 12px rgba(22, 163, 74, 0.1);
+  --shadow-purple: 0 0 12px rgba(124, 58, 237, 0.1);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Keyframes --- */
+@keyframes pulse-neon {
+
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(57, 255, 20, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.4), 0 0 40px rgba(57, 255, 20, 0.1);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* =============================================================================
+   GLOBAL STYLES
+   ============================================================================= */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a3a #111118;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #111118;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #2a2a3a;
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #3a3a4a;
+}
+
+/* --- Utility classes --- */
+.glass {
+  background: rgba(22, 22, 31, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-hover:hover {
+  background: rgba(22, 22, 31, 0.8);
+  border-color: rgba(57, 255, 20, 0.15);
+}
+
+/* --- Light mode utility overrides --- */
+.light * {
+  scrollbar-color: #d1d5db #f7f8fa;
+}
+
+.light *::-webkit-scrollbar-track {
+  background: #f7f8fa;
+}
+
+.light *::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+}
+
+.light *::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+.light .glass {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.light .glass-hover:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(22, 163, 74, 0.2);
+}
+
+.light .gradient-text {
+  background: linear-gradient(135deg, #16a34a, #0891b2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.light .gradient-text-purple {
+  background: linear-gradient(135deg, #7c3aed, #db2777);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.neon-border {
+  border: 1px solid rgba(57, 255, 20, 0.3);
+  box-shadow: var(--shadow-neon);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #39ff14, #22d3ee);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-purple {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* --- Toast notification --- */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1000;
+  animation: slide-up 0.4s ease-out forwards;
+}
+
+/* =============================================================================
+   REACT FLOW OVERRIDES — Kill default white node background
+   ============================================================================= */
+.react-flow__node {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: inherit !important;
+  color: inherit !important;
+}
+
+.react-flow__node>div {
+  /* Let CloudNode's inner styles take full control */
+  box-shadow: inherit;
+}
+
+/* Controls dark theme */
+.react-flow__controls {
+  background: #12121e !important;
+  border: 1px solid #2a2a3a !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+  overflow: hidden;
+}
+
+.react-flow__controls button,
+.react-flow__controls-button {
+  background: #12121e !important;
+  border: none !important;
+  border-bottom: 1px solid #2a2a3a !important;
+  color: #a1a1aa !important;
+  fill: #a1a1aa !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+
+.react-flow__controls button:hover,
+.react-flow__controls-button:hover {
+  background: #1a1a2e !important;
+  color: #39ff14 !important;
+  fill: #39ff14 !important;
+}
+
+.react-flow__controls button:last-child,
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+
+.react-flow__controls button svg,
+.react-flow__controls-button svg {
+  fill: inherit !important;
+}
+
+.react-flow__edge-path {
+  stroke-opacity: 1;
+  filter: drop-shadow(0 0 3px currentColor);
+}
+
+.react-flow__handle {
+  opacity: 0.5;
+}
+
+.react-flow__handle:hover {
+  opacity: 1;
+}

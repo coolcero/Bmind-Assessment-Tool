@@ -1,0 +1,92 @@
+[
+  {
+    "service": "AWS Application Load Balancer (ALB)",
+    "category": "network",
+    "description": "Layer 7 load balancer with support for HTTP/HTTPS, WebSockets, and routing rules.",
+    "typical_use_cases": ["web applications", "microservices routing", "API gateways"],
+    "alternatives": ["OCI Load Balancer", "Azure Application Gateway", "GCP Cloud Load Balancing"],
+    "scaling_model": "Fully managed. Scales automatically with traffic.",
+    "pricing_reference": "https://aws.amazon.com/elasticloadbalancing/pricing/",
+    "monthly_cost_estimate": "$16.20/month base + $0.008 per LCU. Typically $20-80/month."
+  },
+  {
+    "service": "AWS EC2",
+    "category": "compute",
+    "description": "Virtual machines with hundreds of instance types. Intel, AMD, and Graviton (Arm) processors.",
+    "typical_use_cases": ["application servers", "batch computing", "web servers"],
+    "alternatives": ["OCI Compute Flex", "Azure VM", "GCP Compute Engine"],
+    "scaling_model": "Auto Scaling Groups with launch templates. Scheduled and dynamic scaling.",
+    "pricing_reference": "https://aws.amazon.com/ec2/pricing/",
+    "monthly_cost_estimate": "t3.large (2 vCPU, 8GB): ~$60/month on-demand. m7g.xlarge (Graviton): ~$120/month."
+  },
+  {
+    "service": "AWS EKS",
+    "category": "containers",
+    "description": "Managed Kubernetes. Control plane managed by AWS. Worker nodes on EC2 or Fargate.",
+    "typical_use_cases": ["containerized microservices", "platform engineering", "multi-tenant SaaS"],
+    "alternatives": ["OCI OKE (free control plane)", "Azure AKS", "GCP GKE Autopilot"],
+    "scaling_model": "Cluster Autoscaler + Karpenter for node provisioning. HPA for pod scaling.",
+    "pricing_reference": "https://aws.amazon.com/eks/pricing/",
+    "monthly_cost_estimate": "Control plane: $72/month per cluster. Workers: additional EC2 costs."
+  },
+  {
+    "service": "AWS RDS MySQL",
+    "category": "database",
+    "description": "Managed MySQL. Automated backups, Multi-AZ deployments, Read Replicas.",
+    "typical_use_cases": ["web applications", "OLTP workloads", "e-commerce backends"],
+    "alternatives": ["OCI MySQL HeatWave", "Azure DB for MySQL", "GCP Cloud SQL"],
+    "scaling_model": "Vertical scaling (change instance class). Read Replicas for read scaling.",
+    "pricing_reference": "https://aws.amazon.com/rds/mysql/pricing/",
+    "monthly_cost_estimate": "db.t3.medium (2 vCPU, 4GB): ~$60/month. db.m6g.xlarge: ~$190/month."
+  },
+  {
+    "service": "AWS Aurora MySQL",
+    "category": "database",
+    "description": "MySQL-compatible cloud-native database with 5x throughput of standard MySQL. Serverless v2 option.",
+    "typical_use_cases": ["high-throughput OLTP", "SaaS platforms", "gaming", "financial services"],
+    "alternatives": ["OCI MySQL HeatWave", "GCP AlloyDB", "Azure Cosmos DB"],
+    "scaling_model": "Aurora Serverless v2: scales compute in 0.5 ACU increments instantly.",
+    "pricing_reference": "https://aws.amazon.com/rds/aurora/pricing/",
+    "monthly_cost_estimate": "Aurora Serverless v2 min: $45/month (0.5 ACU). Production: $150-400/month."
+  },
+  {
+    "service": "AWS ElastiCache (Redis)",
+    "category": "cache",
+    "description": "Managed Redis and Memcached. Encryption, Multi-AZ, cluster mode.",
+    "typical_use_cases": ["session caching", "leaderboards", "real-time analytics", "message queues"],
+    "alternatives": ["OCI Cache", "Azure Cache for Redis", "GCP Memorystore"],
+    "scaling_model": "Cluster mode: horizontal sharding. Vertical: change node type.",
+    "pricing_reference": "https://aws.amazon.com/elasticache/pricing/",
+    "monthly_cost_estimate": "cache.t3.medium (3.09 GB): ~$45/month. cache.r7g.large (13.1 GB): ~$120/month."
+  },
+  {
+    "service": "AWS S3",
+    "category": "storage",
+    "description": "Object storage. Standard, IA, Glacier tiers. 99.999999999% durability.",
+    "typical_use_cases": ["static website hosting", "backup", "data lake", "media storage"],
+    "alternatives": ["OCI Object Storage", "Azure Blob Storage", "GCP Cloud Storage"],
+    "scaling_model": "Unlimited capacity. Intelligent-Tiering moves data automatically.",
+    "pricing_reference": "https://aws.amazon.com/s3/pricing/",
+    "monthly_cost_estimate": "Standard: $0.023/GB. IA: $0.0125/GB. Egress: $0.09/GB (CRITICAL COST)."
+  },
+  {
+    "service": "AWS CloudWatch",
+    "category": "observability",
+    "description": "Metrics, logs, alarms, and dashboards for AWS services and custom applications.",
+    "typical_use_cases": ["infrastructure monitoring", "application performance", "cost alerting"],
+    "alternatives": ["OCI Monitoring", "Azure Monitor", "Datadog", "Prometheus/Grafana"],
+    "scaling_model": "Serverless, scales with metric volume.",
+    "pricing_reference": "https://aws.amazon.com/cloudwatch/pricing/",
+    "monthly_cost_estimate": "$0.30/metric/month after first 10. Logs: $0.50/GB ingested. $0.03/GB stored."
+  },
+  {
+    "service": "AWS WAF",
+    "category": "security",
+    "description": "Web Application Firewall with managed rule groups. Integrates with ALB, CloudFront, API Gateway.",
+    "typical_use_cases": ["OWASP protection", "bot mitigation", "rate limiting", "geo-blocking"],
+    "alternatives": ["OCI WAF", "Cloudflare", "Azure WAF", "Imperva"],
+    "scaling_model": "Fully managed. Scales with request volume.",
+    "pricing_reference": "https://aws.amazon.com/waf/pricing/",
+    "monthly_cost_estimate": "$5/WebACL/month + $1/rule/month + $0.60/million requests."
+  }
+]

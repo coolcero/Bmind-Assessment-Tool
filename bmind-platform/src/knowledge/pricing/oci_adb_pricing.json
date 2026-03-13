@@ -1,0 +1,40 @@
+{
+  "provider": "OCI",
+  "service": "Autonomous Database (ATP / ADW)",
+  "updated": "2025-Q1",
+  "currency": "USD",
+  "note": "BYOL (Bring Your Own License) available for existing Oracle customers for 50% discount.",
+  "modes": {
+    "ECPU_model": {
+      "description": "Elastic CPU model (newer, recommended)",
+      "ocpu_hour": null,
+      "ecpu_hour": 0.2020,
+      "storage_tb_month": 22.50,
+      "note": "1 OCPU = 2 ECPU approximately"
+    },
+    "OCPU_model": {
+      "description": "Legacy OCPU model",
+      "ocpu_hour": 0.2160,
+      "storage_tb_month": 22.50
+    }
+  },
+  "examples": [
+    { "config": "1 OCPU ATP (BYOL)", "monthly": 78.0, "note": "BYOL 50% discount applied" },
+    { "config": "2 OCPU ATP", "monthly": 311.0, "note": "Full license included" },
+    { "config": "4 OCPU ATP (BYOL)", "monthly": 311.0 },
+    { "config": "4 OCPU ADW full license", "monthly": 622.0 },
+    { "config": "2 OCPU ATP + 1TB storage", "monthly": 333.0 }
+  ],
+  "autoscaling": {
+    "enabled": true,
+    "description": "When autoscaling is ON, the database can scale up to 3x the base OCPU count automatically during peak load.",
+    "cost_impact": "Charged only for the actual OCPU-hours used during scale-out."
+  },
+  "free_tier": "1 ATP + 1 ADW always free (20GB storage each)",
+  "comparison": {
+    "AWS_RDS_Oracle_SE2_2vCPU": "$350/month",
+    "AWS_RDS_MySQL_db.m6g.large": "$120/month",
+    "Azure_SQL_Managed_8vCore_GP": "$1,000/month",
+    "OCI_ATP_2OCPU": "$311/month (includes all Oracle features, no licensing overhead)"
+  }
+}

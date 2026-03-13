@@ -1,0 +1,72 @@
+[
+  {
+    "service": "Azure Application Gateway",
+    "category": "network",
+    "description": "Layer 7 load balancer with WAF, SSL termination, URL routing, and autoscaling.",
+    "typical_use_cases": ["web application delivery", "API management", "AKS ingress"],
+    "alternatives": ["OCI Load Balancer + WAF", "AWS ALB + WAF", "NGINX Ingress"],
+    "scaling_model": "Autoscaling tier: 0 to 125 units automatically.",
+    "pricing_reference": "https://azure.microsoft.com/pricing/details/application-gateway/",
+    "monthly_cost_estimate": "V2 Standard_v2: $0.246/hour = ~$178/month. WAF_v2: $0.443/hour = ~$320/month."
+  },
+  {
+    "service": "Azure Virtual Machines",
+    "category": "compute",
+    "description": "VMs with Intel, AMD, and Arm (Ampere) options. 600+ VM sizes across families.",
+    "typical_use_cases": ["lift-and-shift migrations", "enterprise workloads", "SAP", "Windows Server"],
+    "alternatives": ["OCI Compute Flex", "AWS EC2", "GCP Compute Engine"],
+    "scaling_model": "Virtual Machine Scale Sets (VMSS). Metric and schedule-based autoscaling.",
+    "pricing_reference": "https://azure.microsoft.com/pricing/details/virtual-machines/linux/",
+    "monthly_cost_estimate": "D2s_v5 (2 vCPU, 8GB): ~$70/month. D4s_v5 (4 vCPU, 16GB): ~$140/month."
+  },
+  {
+    "service": "Azure Kubernetes Service (AKS)",
+    "category": "containers",
+    "description": "Managed Kubernetes. Free control plane. Worker nodes on VMs or Virtual Node (serverless pods).",
+    "typical_use_cases": ["microservices", "DevOps platforms", "containerized enterprise apps"],
+    "alternatives": ["OCI OKE", "AWS EKS", "GCP GKE"],
+    "scaling_model": "Cluster Autoscaler + KEDA for event-driven scaling. Virtual Node for burst capacity.",
+    "pricing_reference": "https://azure.microsoft.com/pricing/details/kubernetes-service/",
+    "monthly_cost_estimate": "Control plane free (Standard tier: $72/month for SLA). Workers: VM costs."
+  },
+  {
+    "service": "Azure Database for MySQL",
+    "category": "database",
+    "description": "Managed MySQL Flexible Server. Zone-redundant HA, read replicas, point-in-time restore.",
+    "typical_use_cases": ["web applications", "LAMP stack migrations", "e-commerce"],
+    "alternatives": ["OCI MySQL HeatWave", "AWS RDS MySQL", "GCP Cloud SQL MySQL"],
+    "scaling_model": "Vertical: up to 64 vCore. Up to 5 read replicas.",
+    "pricing_reference": "https://azure.microsoft.com/pricing/details/mysql/",
+    "monthly_cost_estimate": "General Purpose 2 vCore: ~$90/month. Business Critical 4 vCore: ~$350/month."
+  },
+  {
+    "service": "Azure Cache for Redis",
+    "category": "cache",
+    "description": "Managed Redis with Enterprise and OSS tiers. Active geo-replication in Enterprise tier.",
+    "typical_use_cases": ["session caching", "data structures", "real-time analytics"],
+    "alternatives": ["OCI Cache", "AWS ElastiCache", "GCP Memorystore"],
+    "scaling_model": "OSS cluster mode for horizontal scaling. Premium tier for geo-replication.",
+    "pricing_reference": "https://azure.microsoft.com/pricing/details/cache/",
+    "monthly_cost_estimate": "C1 (1 GB): ~$55/month. C3 (6 GB): ~$185/month. P1 Premium (6 GB): ~$330/month."
+  },
+  {
+    "service": "Azure Blob Storage",
+    "category": "storage",
+    "description": "Massively scalable object storage. Hot, Cool, Cold, and Archive tiers.",
+    "typical_use_cases": ["media storage", "backups", "data lake (ADLS Gen2)", "web content"],
+    "alternatives": ["OCI Object Storage", "AWS S3", "GCP Cloud Storage"],
+    "scaling_model": "Unlimited capacity. Lifecycle policies for automatic tier transitions.",
+    "pricing_reference": "https://azure.microsoft.com/pricing/details/storage/blobs/",
+    "monthly_cost_estimate": "Hot: $0.018/GB. Cool: $0.01/GB. Archive: $0.00099/GB. Egress: $0.087/GB."
+  },
+  {
+    "service": "Azure Monitor",
+    "category": "observability",
+    "description": "Centralized monitoring. Metrics, logs (Log Analytics), alerts, and Application Insights.",
+    "typical_use_cases": ["infrastructure monitoring", "APM", "security monitoring", "cost management"],
+    "alternatives": ["OCI Monitoring + Logging Analytics", "AWS CloudWatch", "Datadog"],
+    "scaling_model": "Serverless. Scales with data ingestion volume.",
+    "pricing_reference": "https://azure.microsoft.com/pricing/details/monitor/",
+    "monthly_cost_estimate": "Log Analytics: $2.76/GB ingested. Metrics: $0.10/metric series/month after 10."
+  }
+]

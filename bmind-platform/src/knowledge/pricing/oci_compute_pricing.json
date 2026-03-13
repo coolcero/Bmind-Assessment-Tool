@@ -1,0 +1,22 @@
+{
+  "provider": "OCI",
+  "service": "Compute",
+  "updated": "2025-Q1",
+  "currency": "USD",
+  "note": "Prices are on-demand. Reserved (1-year) gives ~33% discount. BYOL available for Oracle workloads.",
+  "shapes": [
+    { "name": "VM.Standard.E4.Flex", "processor": "AMD EPYC", "ocpu_price_hour": 0.025, "ram_gb_price_hour": 0.0015, "example": "4 OCPU + 32GB = $79.20/month" },
+    { "name": "VM.Standard.E3.Flex", "processor": "AMD EPYC 7742", "ocpu_price_hour": 0.025, "ram_gb_price_hour": 0.0015, "example": "2 OCPU + 16GB = $40.32/month" },
+    { "name": "VM.Standard.A1.Flex", "processor": "Arm Ampere Altra", "ocpu_price_hour": 0.01, "ram_gb_price_hour": 0.0006, "example": "4 OCPU + 24GB = $39/month — cheapest OCI option" },
+    { "name": "VM.DenseIO2.52", "processor": "Intel Xeon", "note": "High-performance NVMe SSD storage included", "hourly_price": 6.50, "example": "$4,680/month" },
+    { "name": "BM.Standard.E4.128", "processor": "AMD EPYC (bare metal)", "ocpu_price_hour": 0.025, "total_ocpu": 128, "example": "~$1,446/month" }
+  ],
+  "free_tier": "4 Arm A1.Flex OCPUs + 24 GB RAM always free",
+  "formula": "monthly_cost = ocpu_count * ocpu_price_hour * 720 + ram_gb * ram_price_hour * 720",
+  "examples": [
+    { "config": "4 OCPU E4.Flex + 32 GB", "monthly": 79.20 },
+    { "config": "8 OCPU E4.Flex + 64 GB", "monthly": 158.40 },
+    { "config": "4 OCPU A1 Arm + 24 GB", "monthly": 39.00 },
+    { "config": "16 OCPU E4.Flex + 128 GB", "monthly": 316.80 }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "oci": {
+    "vm.standard.e4.flex": {
+      "label": "OCI Compute E4 Flex",
+      "ocpu_hour": 0.0255,
+      "ram_gb_hour": 0.0015,
+      "min_ocpu": 1,
+      "min_ram_gb": 1
+    },
+    "vm.standard.a1.flex": {
+      "label": "OCI Ampere A1 (ARM)",
+      "ocpu_hour": 0.01,
+      "ram_gb_hour": 0.0015
+    },
+    "mysql_db_service": {
+      "label": "OCI MySQL DB Service",
+      "vcpu_hour": 0.112,
+      "storage_gb_month": 0.025
+    },
+    "autonomous_database": {
+      "label": "OCI Autonomous Database",
+      "ocpu_hour": 0.3483,
+      "storage_tb_month": 22.5
+    },
+    "load_balancer": {
+      "label": "OCI Load Balancer",
+      "base_hour": 0.008,
+      "per_gb_processed": 0.008
+    },
+    "object_storage": {
+      "label": "OCI Object Storage",
+      "per_gb_month": 0.0255
+    },
+    "block_storage": {
+      "label": "OCI Block Volume (50GB/IOPS)",
+      "per_gb_month": 0.0255
+    },
+    "oke": {
+      "label": "OCI Kubernetes Engine",
+      "cluster_hour": 0.10,
+      "node_vcpu_hour": 0.0255
+    }
+  },
+  "aws": {
+    "ec2_m6i_large": {
+      "label": "AWS EC2 m6i.large (2 vCPU / 8GB)",
+      "hour": 0.096,
+      "vcpu": 2,
+      "ram_gb": 8
+    },
+    "ec2_m6i_xlarge": {
+      "label": "AWS EC2 m6i.xlarge (4 vCPU / 16GB)",
+      "hour": 0.192,
+      "vcpu": 4,
+      "ram_gb": 16
+    },
+    "ec2_m6i_2xlarge": {
+      "label": "AWS EC2 m6i.2xlarge (8 vCPU / 32GB)",
+      "hour": 0.384,
+      "vcpu": 8,
+      "ram_gb": 32
+    },
+    "rds_mysql": {
+      "label": "AWS RDS for MySQL (db.m5.large)",
+      "hour": 0.126,
+      "storage_gb_month": 0.115
+    },
+    "rds_postgres": {
+      "label": "AWS RDS for PostgreSQL (db.m5.large)",
+      "hour": 0.142,
+      "storage_gb_month": 0.115
+    },
+    "elb": {
+      "label": "AWS Application Load Balancer",
+      "hour": 0.008,
+      "per_lcu_hour": 0.008
+    },
+    "s3": {
+      "label": "AWS S3 Standard",
+      "per_gb_month": 0.023
+    },
+    "eks": {
+      "label": "AWS EKS Cluster",
+      "cluster_hour": 0.10
+    }
+  },
+  "azure": {
+    "vm_d4s_v5": {
+      "label": "Azure D4s v5 (4 vCPU / 16GB)",
+      "hour": 0.192,
+      "vcpu": 4,
+      "ram_gb": 16
+    },
+    "vm_d2s_v5": {
+      "label": "Azure D2s v5 (2 vCPU / 8GB)",
+      "hour": 0.096,
+      "vcpu": 2,
+      "ram_gb": 8
+    },
+    "vm_d8s_v5": {
+      "label": "Azure D8s v5 (8 vCPU / 32GB)",
+      "hour": 0.384,
+      "vcpu": 8,
+      "ram_gb": 32
+    },
+    "azure_sql": {
+      "label": "Azure SQL Database (General Purpose 4 vCores)",
+      "hour": 0.378,
+      "storage_gb_month": 0.115
+    },
+    "mysql_flexible": {
+      "label": "Azure MySQL Flexible (Burstable B2s)",
+      "hour": 0.095,
+      "storage_gb_month": 0.115
+    },
+    "load_balancer": {
+      "label": "Azure Standard Load Balancer",
+      "hour": 0.025,
+      "per_gb_processed": 0.005
+    },
+    "blob_storage": {
+      "label": "Azure Blob Storage (LRS)",
+      "per_gb_month": 0.018
+    },
+    "aks": {
+      "label": "Azure AKS",
+      "cluster_hour": 0.10
+    }
+  },
+  "gcp": {
+    "e2_medium": {
+      "label": "GCP e2-medium (1 vCPU / 4GB)",
+      "hour": 0.034,
+      "vcpu": 1,
+      "ram_gb": 4
+    },
+    "n2_standard_4": {
+      "label": "GCP n2-standard-4 (4 vCPU / 16GB)",
+      "hour": 0.194,
+      "vcpu": 4,
+      "ram_gb": 16
+    },
+    "n2_standard_8": {
+      "label": "GCP n2-standard-8 (8 vCPU / 32GB)",
+      "hour": 0.388,
+      "vcpu": 8,
+      "ram_gb": 32
+    },
+    "cloud_sql_mysql": {
+      "label": "GCP Cloud SQL for MySQL (db-n1-standard-2)",
+      "hour": 0.192,
+      "storage_gb_month": 0.17
+    },
+    "cloud_load_balancing": {
+      "label": "GCP Cloud Load Balancing",
+      "hour": 0.025,
+      "per_gb_processed": 0.008
+    },
+    "gcs": {
+      "label": "GCP Cloud Storage (Standard)",
+      "per_gb_month": 0.020
+    },
+    "gke": {
+      "label": "GCP GKE Standard",
+      "cluster_hour": 0.10
+    }
+  }
+}

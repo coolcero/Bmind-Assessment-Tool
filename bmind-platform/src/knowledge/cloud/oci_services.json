@@ -1,0 +1,123 @@
+[
+  {
+    "service": "OCI Load Balancer",
+    "category": "network",
+    "description": "Layer 7 managed load balancer with SSL offloading, flexible bandwidth (10 Mbps to 8 Gbps), and health checks.",
+    "typical_use_cases": ["web applications", "microservices ingress", "API gateways", "high availability clusters"],
+    "alternatives": ["NGINX", "AWS ALB", "Azure Application Gateway", "GCP Cloud Load Balancing", "HAProxy"],
+    "scaling_model": "Bandwidth-based scaling. Choose Flexible shape from 10 Mbps to 8 Gbps. No instance management needed.",
+    "pricing_reference": "https://www.oracle.com/cloud/networking/load-balancer/pricing/",
+    "monthly_cost_estimate": "$6.64 for 10 Mbps. $38.40 for 100 Mbps. $153.60 for 400 Mbps.",
+    "oci_advantage": "Included in OCI Free Tier (1 load balancer). Significant cost advantage vs AWS ALB."
+  },
+  {
+    "service": "OCI WAF",
+    "category": "security",
+    "description": "Web Application Firewall with OWASP Top 10 protection, DDoS mitigation, bot management, and geo-based rules.",
+    "typical_use_cases": ["public API protection", "web application security", "compliance (PCI-DSS)", "DDoS mitigation"],
+    "alternatives": ["AWS WAF", "Cloudflare", "Azure WAF", "F5"],
+    "scaling_model": "Globally distributed. Rules scale automatically. No instance management.",
+    "pricing_reference": "https://www.oracle.com/cloud/security/waf-pricing/",
+    "monthly_cost_estimate": "$0 base + $0.006 per request (first 10M included).",
+    "oci_advantage": "Lower per-request cost than AWS WAF. Bundled with OCI Edge Services."
+  },
+  {
+    "service": "OCI Compute Flex (E4.Flex)",
+    "category": "compute",
+    "description": "Flexible compute instances with customizable OCPU and RAM ratio. Arm-based (A1.Flex) also available at 70% cost reduction.",
+    "typical_use_cases": ["application servers", "microservices", "batch processing", "CI/CD runners"],
+    "alternatives": ["AWS EC2", "Azure VM", "GCP Compute Engine"],
+    "scaling_model": "Manual scaling or autoscaling groups (Instance Pools). Schedule-based and metric-based policies.",
+    "pricing_reference": "https://www.oracle.com/cloud/compute/pricing/",
+    "monthly_cost_estimate": "$0.025/OCPU-hour, $0.0015/GB-hour RAM. E.g. 4 OCPU + 32GB RAM ≈ $79/month.",
+    "oci_advantage": "Arm (A1.Flex) at $0.01/OCPU-hour — 3-4x cheaper than equivalent AWS Graviton."
+  },
+  {
+    "service": "OCI Instance Pools",
+    "category": "compute",
+    "description": "Managed autoscaling groups for OCI Compute instances. Supports metric-based and schedule-based scaling.",
+    "typical_use_cases": ["dynamic workloads", "microservices at scale", "batch jobs", "stateless backends"],
+    "alternatives": ["AWS Auto Scaling Groups", "Azure VMSS", "GCP Managed Instance Groups"],
+    "scaling_model": "Min/max instance count. Scale out when CPU > 70%, scale in when CPU < 30%. Cooldown period configurable.",
+    "pricing_reference": "https://www.oracle.com/cloud/compute/pricing/",
+    "monthly_cost_estimate": "No additional cost. Pay only for the compute instances.",
+    "oci_advantage": "Free service — contrasted with AWS Auto Scaling which adds no cost but requires CloudWatch which does."
+  },
+  {
+    "service": "OCI Kubernetes Engine (OKE)",
+    "category": "containers",
+    "description": "Fully managed Kubernetes service. Control plane is free. Supports node pools on Compute Flex or Arm instances.",
+    "typical_use_cases": ["containerized microservices", "platform engineering", "CI/CD pipelines", "multi-tenant SaaS"],
+    "alternatives": ["AWS EKS", "Azure AKS", "GCP GKE"],
+    "scaling_model": "Horizontal Pod Autoscaler (HPA) + Cluster Autoscaler. Node pools scale automatically based on pending pods.",
+    "pricing_reference": "https://www.oracle.com/cloud/compute/container-engine-kubernetes/pricing/",
+    "monthly_cost_estimate": "Control plane FREE. Workers: 4 OCPU × 3 nodes ≈ $170/month.",
+    "oci_advantage": "Free control plane (AWS EKS charges $0.10/hour = $72/month per cluster)."
+  },
+  {
+    "service": "OCI Autonomous Transaction Processing (ATP)",
+    "category": "database",
+    "description": "Self-driving, self-securing Oracle database. Auto-scaling storage and compute. OLTP optimized.",
+    "typical_use_cases": ["transactional databases", "enterprise ERP backends", "high-IOPS applications"],
+    "alternatives": ["AWS RDS Oracle", "Azure SQL Managed Instance", "GCP Cloud SQL", "AWS Aurora"],
+    "scaling_model": "OCPU auto-scaling (1 to 128 OCPUs). Storage auto-scaling up to 128TB.",
+    "pricing_reference": "https://www.oracle.com/autonomous-database/pricing/",
+    "monthly_cost_estimate": "2 OCPU BYOL ≈ $250/month. Full license ≈ $480/month.",
+    "oci_advantage": "Included Oracle license option (BYOL). No separate DBA needed — self-manages indexes and performance."
+  },
+  {
+    "service": "OCI MySQL HeatWave",
+    "category": "database",
+    "description": "Fully managed MySQL with integrated in-memory analytics engine (HeatWave). OLTP + OLAP without ETL or separate analytics DB.",
+    "typical_use_cases": ["web applications", "e-commerce", "real-time analytics", "hybrid transactional/analytical"],
+    "alternatives": ["AWS RDS MySQL", "AWS Aurora MySQL", "Azure DB for MySQL", "GCP Cloud SQL MySQL"],
+    "scaling_model": "Vertical scaling (change shape). Read replicas for read-heavy workloads. HeatWave nodes scale independently.",
+    "pricing_reference": "https://www.oracle.com/mysql/pricing/",
+    "monthly_cost_estimate": "MySQL.HeatWave.VM.Standard E3.1 (1 OCPU, 16GB) ≈ $70/month.",
+    "oci_advantage": "HeatWave allows analytics queries at MySQL speed — 400x faster than native MySQL for analytics. No separate Redshift/BigQuery needed."
+  },
+  {
+    "service": "OCI Cache (Redis)",
+    "category": "cache",
+    "description": "Managed Redis-compatible in-memory cache service. Supports cluster mode, persistence, and automatic failover.",
+    "typical_use_cases": ["session store", "API response cache", "real-time leaderboards", "pub/sub messaging"],
+    "alternatives": ["AWS ElastiCache Redis", "Azure Cache for Redis", "GCP Memorystore"],
+    "scaling_model": "Cluster mode: shard-based horizontal scaling. Vertical: change memory size.",
+    "pricing_reference": "https://www.oracle.com/cloud/cache/pricing/",
+    "monthly_cost_estimate": "30 GB cache ≈ $90/month.",
+    "oci_advantage": "Managed failover with no extra charge. Lower pricing than ElastiCache for equivalent sizes."
+  },
+  {
+    "service": "OCI Object Storage",
+    "category": "storage",
+    "description": "S3-compatible object storage with Standard, Infrequent Access, and Archive tiers. 10 GB free.",
+    "typical_use_cases": ["static assets", "backups", "data lake", "log archival", "media files"],
+    "alternatives": ["AWS S3", "Azure Blob Storage", "GCP Cloud Storage"],
+    "scaling_model": "Unlimited capacity. Automatic tiering policies available.",
+    "pricing_reference": "https://www.oracle.com/cloud/storage/pricing.html",
+    "monthly_cost_estimate": "Standard: $0.0255/GB. Infrequent: $0.0085/GB. Archive: $0.0026/GB.",
+    "oci_advantage": "No egress fees within OCI region. AWS S3 charges $0.09/GB outbound transfer."
+  },
+  {
+    "service": "OCI Monitoring",
+    "category": "observability",
+    "description": "Metrics collection, alarms, and notifications for all OCI services. Integrates with Logging and Logging Analytics.",
+    "typical_use_cases": ["infrastructure monitoring", "autoscaling triggers", "cost alerting", "SLA tracking"],
+    "alternatives": ["AWS CloudWatch", "Azure Monitor", "GCP Cloud Monitoring", "Prometheus/Grafana"],
+    "scaling_model": "Serverless. Scales with number of metrics emitted.",
+    "pricing_reference": "https://www.oracle.com/cloud/monitoring/pricing/",
+    "monthly_cost_estimate": "500M data points + 10M API requests free. $0.06/million additional data points.",
+    "oci_advantage": "Generous free tier vs CloudWatch which charges $0.30/metric/month after 10."
+  },
+  {
+    "service": "OCI Logging Analytics",
+    "category": "observability",
+    "description": "AI-powered log analysis. Centralized log ingestion, storage, alerting, and root cause analysis.",
+    "typical_use_cases": ["application log analysis", "security audit", "compliance", "root cause investigation"],
+    "alternatives": ["AWS CloudWatch Logs + Insights", "Azure Log Analytics", "Splunk", "Datadog"],
+    "scaling_model": "Serverless. Ingest volume scales automatically.",
+    "pricing_reference": "https://www.oracle.com/manageability/logging-analytics/pricing/",
+    "monthly_cost_estimate": "10 GB/month free. $0.80/GB additional.",
+    "oci_advantage": "Cheaper than Splunk (often $150+/GB) and Datadog for log management."
+  }
+]

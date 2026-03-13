@@ -1,0 +1,45 @@
+{
+  "name": "Observability & Monitoring Platform",
+  "id": "observability_platform",
+  "description": "Full-stack observability architecture with metrics, logs, traces, and alerting for cloud-native and hybrid workloads.",
+  "services": [
+    { "name": "OCI Monitoring", "role": "Metrics collection and alarm triggers. PromQL-compatible query engine", "sku": "OCI-MONITORING-METRICS" },
+    { "name": "OCI Logging Analytics", "role": "Log ingestion, parsing, and ML-based anomaly detection across all services", "sku": "OCI-LOGGING-ANALYTICS-2GB" },
+    { "name": "OCI Application Performance Monitoring (APM)", "role": "Distributed tracing across microservices. Real User Monitoring (RUM)", "sku": "OCI-APM-1000-SPANS" },
+    { "name": "OCI Notifications", "role": "Alert routing via email, SMS, PagerDuty, or Slack webhooks", "sku": "OCI-NOTIFICATIONS-1M" },
+    { "name": "OCI Streaming (Kafka)", "role": "Real-time log pipeline from agents → analytics. Kafka-compatible API", "sku": "OCI-STREAMING-5GB" },
+    { "name": "OCI Logging", "role": "Centralized structured log collection from all OCI services and custom apps", "sku": "OCI-LOGGING-1GB" },
+    { "name": "OCI Dashboards", "role": "Pre-built and custom operational dashboards with drilldown capability", "sku": "OCI-DASHBOARDS-FREE" }
+  ],
+  "scaling": "elastic",
+  "dashboards": [
+    "Infrastructure Overview (CPU, memory, network, disk per service)",
+    "Application Health (error rate, latency p50/p95/p99, RPS)",
+    "Cost Monitoring (daily spend by compartment, forecast vs budget)",
+    "Security Events (login anomalies, policy violations)",
+    "SLA Compliance (availability %, downtime incidents)"
+  ],
+  "alert_examples": [
+    { "name": "High CPU", "condition": "CPU > 85% for 5min", "severity": "WARNING" },
+    { "name": "DB Connections", "condition": "Active connections > 80% of max", "severity": "CRITICAL" },
+    { "name": "Error Rate Spike", "condition": "HTTP 5xx > 5% of requests in 1min", "severity": "CRITICAL" },
+    { "name": "Disk Usage", "condition": "Disk used > 75%", "severity": "WARNING" }
+  ],
+  "use_cases": [
+    "production observability for cloud workloads",
+    "SLA monitoring and compliance",
+    "root cause analysis and incident management",
+    "security event detection"
+  ],
+  "advantages": [
+    "Single pane of glass for all OCI services",
+    "ML anomaly detection reduces alert fatigue",
+    "Distributed tracing for microservices debugging",
+    "Real User Monitoring captures end-user experience"
+  ],
+  "estimated_cost_usd": {
+    "small": 120,
+    "medium": 350,
+    "large": 900
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "On-Premises to Cloud Migration",
+  "id": "migration_onprem_to_cloud",
+  "description": "Lift-and-shift or refactor migration from on-premises data centers to OCI, with minimal downtime and parallel-run validation.",
+  "services": [
+    { "name": "OCI Bastion", "role": "Secure SSH/RDP tunnel for migration team access to target environment", "sku": "BASTION-SESSION-1" },
+    { "name": "OCI VPN / FastConnect", "role": "IPSec VPN or dedicated line between on-prem DC and OCI VCN", "sku": "FASTCONNECT-1GBPS" },
+    { "name": "OCI Compute (VM.Standard.E4)", "role": "Target VMs for migrated workloads. Right-sized from on-prem inventory", "sku": "VM-E4-STANDARD-4OCPU-32GB" },
+    { "name": "OCI Block Volume", "role": "Replaces on-prem SAN/NAS. Balanced performance tier for transactional workloads", "sku": "BLOCK-VOL-BALANCED-500GB" },
+    { "name": "OCI Database (Base DB)", "role": "Target for Oracle DB migrations. Preserves existing DB features", "sku": "DBCS-EE-4OCPU" },
+    { "name": "OCI Object Storage", "role": "Migration staging area for bulk data transfer via rclone/CLI", "sku": "OBJECT-STORAGE-STD" },
+    { "name": "OCI DMS (Data Migration Service)", "role": "Continuous replication during migration window to minimize downtime", "sku": "DMS-MIGRATION" }
+  ],
+  "scaling": "vertical_first",
+  "migration_phases": [
+    { "phase": 1, "name": "Assessment", "duration": "Week 1-2", "tasks": ["Inventory on-prem workloads", "Map dependencies", "Right-size OCI targets"] },
+    { "phase": 2, "name": "Foundation", "duration": "Week 3-4", "tasks": ["Create VCN, subnets, security lists", "Configure FastConnect/VPN", "Setup IAM and bastion"] },
+    { "phase": 3, "name": "Migration", "duration": "Week 5-8", "tasks": ["Replicate databases with DMS", "Migrate app servers", "Parallel-run validation"] },
+    { "phase": 4, "name": "Cutover", "duration": "Week 9", "tasks": ["Final sync", "DNS cutover", "Decommission on-prem gradually"] }
+  ],
+  "use_cases": [
+    "data center decommission",
+    "on-premises Oracle DB to OCI",
+    "lift-and-shift VMware workloads",
+    "hybrid cloud bridge during transition"
+  ],
+  "advantages": [
+    "Minimal downtime with DMS continuous replication",
+    "OCI FastConnect provides dedicated bandwidth for migration",
+    "Right-sizing reduces compute costs vs on-prem",
+    "OCI savings: typically 40-60% vs on-prem operational costs"
+  ],
+  "estimated_cost_usd": {
+    "small": 420,
+    "medium": 1200,
+    "large": 3500
+  }
+}

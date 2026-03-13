@@ -1,0 +1,82 @@
+[
+  {
+    "service": "GCP Cloud Load Balancing",
+    "category": "network",
+    "description": "Global, anycast-based load balancer. External HTTPS, internal, and TCP/UDP options.",
+    "typical_use_cases": ["global web applications", "multi-region deployments", "gaming backends"],
+    "alternatives": ["OCI Load Balancer", "AWS ALB", "Azure Application Gateway"],
+    "scaling_model": "Serverless and global. Premium Tier for global routing, Standard Tier for regional.",
+    "pricing_reference": "https://cloud.google.com/load-balancing/pricing",
+    "monthly_cost_estimate": "HTTPS LB: $18/month base + $0.008/GB processed."
+  },
+  {
+    "service": "GCP Compute Engine",
+    "category": "compute",
+    "description": "VMs with Intel, AMD, and Arm (Tau T2A) options. Custom machine types with any vCPU/RAM ratio.",
+    "typical_use_cases": ["application servers", "HPC", "machine learning training"],
+    "alternatives": ["OCI Compute Flex", "AWS EC2", "Azure VM"],
+    "scaling_model": "Managed Instance Groups (MIG). Autoscaler based on CPU, custom metrics, or schedule.",
+    "pricing_reference": "https://cloud.google.com/compute/pricing",
+    "monthly_cost_estimate": "n2-standard-4 (4 vCPU, 16GB): ~$155/month. Spot VM: ~$35/month (preemptible)."
+  },
+  {
+    "service": "GCP GKE (Standard and Autopilot)",
+    "category": "containers",
+    "description": "Managed Kubernetes. Autopilot mode: pay-per-pod, fully managed nodes.",
+    "typical_use_cases": ["microservices", "ML workloads", "multi-cloud Kubernetes"],
+    "alternatives": ["OCI OKE", "AWS EKS", "Azure AKS"],
+    "scaling_model": "Autopilot: pods scale without node management. Standard: Cluster Autoscaler + HPA.",
+    "pricing_reference": "https://cloud.google.com/kubernetes-engine/pricing",
+    "monthly_cost_estimate": "Control plane: ~$72/month (one per cluster free in Autopilot). Workers: Compute Engine costs."
+  },
+  {
+    "service": "GCP Cloud SQL MySQL",
+    "category": "database",
+    "description": "Managed MySQL and PostgreSQL. High availability, automated backups, read replicas.",
+    "typical_use_cases": ["web applications", "OLTP", "CMS platforms"],
+    "alternatives": ["OCI MySQL HeatWave", "AWS RDS MySQL", "Azure DB for MySQL"],
+    "scaling_model": "Vertical: up to 96 vCPU. Up to 5 read replicas in different regions.",
+    "pricing_reference": "https://cloud.google.com/sql/pricing",
+    "monthly_cost_estimate": "db-n1-standard-2 (2 vCPU, 7.5GB): ~$100/month + storage at $0.17/GB/month."
+  },
+  {
+    "service": "GCP AlloyDB for PostgreSQL",
+    "category": "database",
+    "description": "PostgreSQL-compatible database — 4x faster than standard PostgreSQL, 2x faster than Aurora for analytics.",
+    "typical_use_cases": ["high-performance OLTP+OLAP", "enterprise PostgreSQL migrations", "analytics-heavy apps"],
+    "alternatives": ["OCI Autonomous DB", "AWS Aurora PostgreSQL", "Azure Cosmos DB for PostgreSQL"],
+    "scaling_model": "Columnar Engine for analytics acceleration. Read pool instances for read scaling.",
+    "pricing_reference": "https://cloud.google.com/alloydb/pricing",
+    "monthly_cost_estimate": "2 vCPU + 16 GB primary: ~$230/month."
+  },
+  {
+    "service": "GCP Memorystore (Redis)",
+    "category": "cache",
+    "description": "Managed Redis and Memcached. Redis Cluster support. Private Service Connect.",
+    "typical_use_cases": ["session store", "API caching", "pub/sub", "real-time features"],
+    "alternatives": ["OCI Cache", "AWS ElastiCache", "Azure Cache for Redis"],
+    "scaling_model": "Memorystore for Redis Cluster: horizontal shard scaling from 10 GB to 300 GB.",
+    "pricing_reference": "https://cloud.google.com/memorystore/docs/redis/pricing",
+    "monthly_cost_estimate": "Basic 1 GB: ~$35/month. Standard 5 GB: ~$144/month."
+  },
+  {
+    "service": "GCP Cloud Storage",
+    "category": "storage",
+    "description": "Object storage with multi-region, dual-region, and regional options. STANDARD, NEARLINE, COLDLINE, ARCHIVE tiers.",
+    "typical_use_cases": ["data lake", "backups", "media delivery", "ML datasets"],
+    "alternatives": ["OCI Object Storage", "AWS S3", "Azure Blob Storage"],
+    "scaling_model": "Unlimited capacity. Object Lifecycle Management for automatic tier transitions.",
+    "pricing_reference": "https://cloud.google.com/storage/pricing",
+    "monthly_cost_estimate": "Standard (multi-region): $0.026/GB. Nearline: $0.01/GB. Coldline: $0.004/GB. Egress: $0.08-0.12/GB."
+  },
+  {
+    "service": "GCP Cloud Monitoring",
+    "category": "observability",
+    "description": "Metrics, alerting, dashboards, uptime checks, and SLO tracking. Integrates with Google Workspace.",
+    "typical_use_cases": ["infrastructure monitoring", "SLO management", "alerting"],
+    "alternatives": ["OCI Monitoring", "AWS CloudWatch", "Azure Monitor", "Datadog"],
+    "scaling_model": "Serverless. Auto-scales with metric volume.",
+    "pricing_reference": "https://cloud.google.com/stackdriver/pricing",
+    "monthly_cost_estimate": "First 150 MB/month free. $0.01-$0.18/MB for metrics. Cloud Logging: $0.01/GB/day stored."
+  }
+]
